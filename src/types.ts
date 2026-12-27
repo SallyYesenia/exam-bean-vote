@@ -1,6 +1,7 @@
 export interface Profile {
   id: number;
   nickname: string;
+  real_name?: string;
   exam_type: string;
   persona_tag: string;
   manifesto: string;

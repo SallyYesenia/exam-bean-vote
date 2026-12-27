@@ -28,6 +28,7 @@ export const CreateProfileModal: React.FC<CreateProfileModalProps> = ({
   onCreated,
 }) => {
   const [nickname, setNickname] = useState(RANDOM_NICKNAMES[0]);
+  const [realName, setRealName] = useState('');
   const [examType, setExamType] = useState(EXAM_TYPES[0]);
   const [personaTag, setPersonaTag] = useState(PERSONA_TAGS[0]);
   const [manifesto, setManifesto] = useState('');
@@ -62,6 +63,7 @@ export const CreateProfileModal: React.FC<CreateProfileModalProps> = ({
         },
         body: JSON.stringify({
           nickname: nickname.trim(),
+          realName: realName.trim(),
           examType: examType.trim(),
           personaTag: personaTag.trim(),
           manifesto: manifesto.trim(),
@@ -75,6 +77,7 @@ export const CreateProfileModal: React.FC<CreateProfileModalProps> = ({
         setError(data.error || '建档失败');
       } else {
         onCreated(data.profile, data.myCreatedCount);
+        setRealName('');
         setManifesto('');
         onClose();
       }
@@ -163,26 +166,40 @@ export const CreateProfileModal: React.FC<CreateProfileModalProps> = ({
             </div>
           </div>
 
-          {/* Nickname */}
-          <div>
-            <label className="block text-sm font-black mb-1">考生花名（自由填写）</label>
-            <div className="flex gap-2">
+          {/* Real Name & Nickname */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label className="block text-sm font-black mb-1">真名（仅登录后可见）</label>
               <input
                 type="text"
                 maxLength={24}
-                value={nickname}
-                onChange={(e) => setNickname(e.target.value)}
-                className="flex-1 px-3.5 py-2 rounded-2xl bg-white border-[2.5px] border-[#2D1E2F] font-bold text-sm"
-                placeholder="输入任意搞笑花名"
+                value={realName}
+                onChange={(e) => setRealName(e.target.value)}
+                className="w-full px-3.5 py-2 rounded-2xl bg-white border-[2.5px] border-[#2D1E2F] font-bold text-sm"
+                placeholder="选填，登录后内部可见"
               />
-              <button
-                type="button"
-                onClick={randomizeNickname}
-                className="bean-btn-sm px-3 rounded-2xl bg-[#FFD32A] font-black text-xs flex items-center gap-1"
-              >
-                <Dices className="w-4 h-4" />
-                摇一个
-              </button>
+            </div>
+
+            <div>
+              <label className="block text-sm font-black mb-1">外面的名字（路人可见）</label>
+              <div className="flex gap-2">
+                <input
+                  type="text"
+                  maxLength={24}
+                  value={nickname}
+                  onChange={(e) => setNickname(e.target.value)}
+                  className="flex-1 min-w-0 px-3.5 py-2 rounded-2xl bg-white border-[2.5px] border-[#2D1E2F] font-bold text-sm"
+                  placeholder="未登录时展示的花名"
+                />
+                <button
+                  type="button"
+                  onClick={randomizeNickname}
+                  className="bean-btn-sm px-2.5 rounded-2xl bg-[#FFD32A] font-black text-xs flex items-center gap-1 shrink-0"
+                >
+                  <Dices className="w-4 h-4" />
+                  摇
+                </button>
+              </div>
             </div>
           </div>
 

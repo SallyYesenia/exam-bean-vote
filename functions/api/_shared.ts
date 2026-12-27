@@ -31,3 +31,17 @@ export function isAdmin(request: Request, env: Env): boolean {
   const expected = (env.ADMIN_SECRET || 'bean-admin-2026').trim();
   return Boolean(secret && secret === expected);
 }
+
+let schemaChecked = false;
+
+export async function ensureRealNameColumn(db: D1Database): Promise<void> {
+  if (schemaChecked) return;
+  try {
+    await db
+      .prepare("ALTER TABLE profiles ADD COLUMN real_name TEXT NOT NULL DEFAULT ''")
+      .run();
+  } catch {
+    // 列已存在时忽略错误
+  }
+  schemaChecked = true;
+}

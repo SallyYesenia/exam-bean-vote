@@ -145,6 +145,7 @@ export function App() {
       (p) =>
         !q ||
         p.nickname.toLowerCase().includes(q) ||
+        (p.real_name || '').toLowerCase().includes(q) ||
         p.exam_type.toLowerCase().includes(q) ||
         p.persona_tag.toLowerCase().includes(q) ||
         p.manifesto.toLowerCase().includes(q)

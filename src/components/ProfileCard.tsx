@@ -54,9 +54,20 @@ export const ProfileCard: React.FC<ProfileCardProps> = ({
             </span>
           </div>
 
-          <h3 className="text-lg font-black leading-snug break-words text-[#2D1E2F]">
-            {profile.nickname}
-          </h3>
+          {authenticated && profile.real_name ? (
+            <div>
+              <h3 className="text-lg font-black leading-snug break-words text-[#2D1E2F]">
+                {profile.real_name}
+              </h3>
+              <p className="text-[11px] font-bold text-[#7C6C8A]">
+                外部花名：{profile.nickname}
+              </p>
+            </div>
+          ) : (
+            <h3 className="text-lg font-black leading-snug break-words text-[#2D1E2F]">
+              {profile.nickname}
+            </h3>
+          )}
 
           <div className="mt-1.5 flex items-center gap-2 text-xs font-bold text-[#6B5B7B]">
             <span>自称把握度:</span>

@@ -1,10 +1,11 @@
-import { Env, getValidAccount, json } from './_shared';
+import { Env, ensureRealNameColumn, getValidAccount, json } from './_shared';
 
 const MAX_PROFILES_PER_ACCOUNT = 50;
 
 interface ProfileRow {
   id: number;
   nickname: string;
+  real_name: string;
   exam_type: string;
   persona_tag: string;
   manifesto: string;
@@ -18,12 +19,17 @@ interface ProfileRow {
 }
 
 export const onRequestGet: PagesFunction<Env> = async ({ request, env }) => {
+  await ensureRealNameColumn(env.DB);
   const accountCode = await getValidAccount(request, env.DB);
+
+  // 未登录纯路人绝不返回 real_name，仅登录用户可见真名
+  const realNameExpr = accountCode ? 'p.real_name' : "'' AS real_name";
 
   const sql = `
     SELECT
       p.id,
       p.nickname,
+      ${realNameExpr},
       p.exam_type,
       p.persona_tag,
       p.manifesto,
@@ -63,6 +69,7 @@ export const onRequestGet: PagesFunction<Env> = async ({ request, env }) => {
 };
 
 export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
+  await ensureRealNameColumn(env.DB);
   const accountCode = await getValidAccount(request, env.DB);
   if (!accountCode) {
     return json({ error: '纯路人仅可围观，输入发放账号后才能建立考生档案哦！' }, 401);
@@ -85,6 +92,7 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
   try {
     const body = (await request.json()) as {
       nickname?: string;
+      realName?: string;
       examType?: string;
       personaTag?: string;
       manifesto?: string;
@@ -94,6 +102,7 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
     };
 
     const nickname = (body.nickname ?? '').trim().slice(0, 24);
+    const realName = (body.realName ?? '').trim().slice(0, 24);
     const examType = (body.examType ?? '').trim().slice(0, 20);
     const personaTag = (body.personaTag ?? '').trim().slice(0, 24);
     const manifesto = (body.manifesto ?? '').trim().slice(0, 120);
@@ -102,16 +111,17 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
     const beanFace = (body.beanFace ?? 'dizzy').trim().slice(0, 20);
 
     if (!nickname || !examType || !manifesto) {
-      return json({ error: '花名、目标考试和备考宣言不能为空！' }, 400);
+      return json({ error: '外面的名字、目标考试和备考宣言不能为空！' }, 400);
     }
 
     const res = await env.DB.prepare(
-      `INSERT INTO profiles (creator_code, nickname, exam_type, persona_tag, manifesto, confidence, bean_color, bean_face)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?)`
+      `INSERT INTO profiles (creator_code, nickname, real_name, exam_type, persona_tag, manifesto, confidence, bean_color, bean_face)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`
     )
       .bind(
         accountCode,
         nickname,
+        realName,
         examType,
         personaTag || '玄学上岸型',
         manifesto,
@@ -123,7 +133,7 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
 
     const id = res.meta.last_row_id;
     const created = await env.DB.prepare(
-      `SELECT id, nickname, exam_type, persona_tag, manifesto, confidence, bean_color, bean_face, created_at,
+      `SELECT id, nickname, real_name, exam_type, persona_tag, manifesto, confidence, bean_color, bean_face, created_at,
               0 AS pass_count, 0 AS fail_count, NULL AS my_vote
        FROM profiles WHERE id = ?`
     )

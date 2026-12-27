@@ -28,6 +28,7 @@ interface AdminProfileRow {
   id: number;
   creator_code: string;
   nickname: string;
+  real_name: string;
   exam_type: string;
   persona_tag: string;
   manifesto: string;
@@ -209,6 +210,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onBack }) => {
     return (
       !q ||
       p.nickname.toLowerCase().includes(q) ||
+      (p.real_name || '').toLowerCase().includes(q) ||
       p.exam_type.toLowerCase().includes(q) ||
       p.creator_code.toLowerCase().includes(q) ||
       p.manifesto.toLowerCase().includes(q)
@@ -475,7 +477,9 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onBack }) => {
                         <div className="min-w-0">
                           <div className="flex flex-wrap items-center gap-1.5 mb-1">
                             <span className="text-xs font-mono font-black text-[#6B5B7B]">#{p.id}</span>
-                            <span className="font-black text-sm">{p.nickname}</span>
+                            <span className="font-black text-sm">
+                              {p.real_name ? `${p.real_name}（外面：${p.nickname}）` : p.nickname}
+                            </span>
                             <span className="px-2 py-0.5 text-[11px] font-bold rounded-full bg-[#FFD32A] border border-[#2D1E2F]">
                               {p.exam_type}
                             </span>
@@ -583,15 +587,27 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onBack }) => {
                 </div>
               </div>
 
-              <div>
-                <label className="block text-xs font-black mb-1">考生花名</label>
-                <input
-                  type="text"
-                  maxLength={24}
-                  value={editing.nickname}
-                  onChange={(e) => setEditing({ ...editing, nickname: e.target.value })}
-                  className="w-full px-3 py-2 rounded-xl border-2 border-[#2D1E2F] bg-white text-sm font-bold"
-                />
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label className="block text-xs font-black mb-1">真名（仅登录后可见）</label>
+                  <input
+                    type="text"
+                    maxLength={24}
+                    value={editing.real_name || ''}
+                    onChange={(e) => setEditing({ ...editing, real_name: e.target.value })}
+                    className="w-full px-3 py-2 rounded-xl border-2 border-[#2D1E2F] bg-white text-sm font-bold"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-black mb-1">外面的名字（路人可见）</label>
+                  <input
+                    type="text"
+                    maxLength={24}
+                    value={editing.nickname}
+                    onChange={(e) => setEditing({ ...editing, nickname: e.target.value })}
+                    className="w-full px-3 py-2 rounded-xl border-2 border-[#2D1E2F] bg-white text-sm font-bold"
+                  />
+                </div>
               </div>
 
               <div className="grid grid-cols-2 gap-3">

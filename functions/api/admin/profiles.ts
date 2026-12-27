@@ -1,4 +1,4 @@
-import { Env, isAdmin, json } from '../_shared';
+import { Env, ensureRealNameColumn, isAdmin, json } from '../_shared';
 
 export const onRequestGet: PagesFunction<Env> = async ({ request, env }) => {
   if (!isAdmin(request, env)) {
@@ -6,11 +6,13 @@ export const onRequestGet: PagesFunction<Env> = async ({ request, env }) => {
   }
 
   try {
+    await ensureRealNameColumn(env.DB);
     const { results } = await env.DB.prepare(
       `SELECT
         p.id,
         p.creator_code,
         p.nickname,
+        p.real_name,
         p.exam_type,
         p.persona_tag,
         p.manifesto,
@@ -42,6 +44,7 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
       action?: 'update' | 'delete';
       id?: number;
       nickname?: string;
+      real_name?: string;
       exam_type?: string;
       persona_tag?: string;
       manifesto?: string;
@@ -62,7 +65,9 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
     }
 
     if (body.action === 'update') {
+      await ensureRealNameColumn(env.DB);
       const nickname = (body.nickname ?? '').trim().slice(0, 24);
+      const realName = (body.real_name ?? '').trim().slice(0, 24);
       const examType = (body.exam_type ?? '').trim().slice(0, 20);
       const personaTag = (body.persona_tag ?? '').trim().slice(0, 24);
       const manifesto = (body.manifesto ?? '').trim().slice(0, 120);
@@ -76,11 +81,11 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
 
       await env.DB.prepare(
         `UPDATE profiles
-         SET nickname = ?, exam_type = ?, persona_tag = ?, manifesto = ?,
+         SET nickname = ?, real_name = ?, exam_type = ?, persona_tag = ?, manifesto = ?,
              confidence = ?, bean_color = ?, bean_face = ?
          WHERE id = ?`
       )
-        .bind(nickname, examType, personaTag, manifesto, confidence, beanColor, beanFace, id)
+        .bind(nickname, realName, examType, personaTag, manifesto, confidence, beanColor, beanFace, id)
         .run();
 
       return json({ ok: true });

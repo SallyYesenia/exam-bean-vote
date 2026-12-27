@@ -11,6 +11,7 @@ CREATE TABLE IF NOT EXISTS profiles (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   creator_code TEXT NOT NULL,
   nickname TEXT NOT NULL,
+  real_name TEXT NOT NULL DEFAULT '',
   exam_type TEXT NOT NULL,
   persona_tag TEXT NOT NULL,
   manifesto TEXT NOT NULL,
