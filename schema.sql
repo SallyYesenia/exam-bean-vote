@@ -35,10 +35,3 @@ CREATE TABLE IF NOT EXISTS votes (
 
 CREATE INDEX IF NOT EXISTS idx_profiles_created_at ON profiles(created_at DESC);
 CREATE INDEX IF NOT EXISTS idx_votes_profile ON votes(profile_id);
-
--- 预置几个初始体验账号（上线后可通过管理后台继续批量生成）
-INSERT OR IGNORE INTO accounts (code, note) VALUES
-  ('BEAN-1001', '初始测试账号1'),
-  ('BEAN-1002', '初始测试账号2'),
-  ('BEAN-1003', '初始测试账号3'),
-  ('BEAN-2026', '初始测试账号4');

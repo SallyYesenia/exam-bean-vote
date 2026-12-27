@@ -1,1 +1,1 @@
-{"root":["./src/app.tsx","./src/main.tsx","./src/types.ts","./src/components/adminmodal.tsx","./src/components/authmodal.tsx","./src/components/beanavatar.tsx","./src/components/createprofilemodal.tsx","./src/components/profilecard.tsx"],"version":"5.7.3"}
+{"root":["./src/app.tsx","./src/main.tsx","./src/types.ts","./src/components/adminpage.tsx","./src/components/authmodal.tsx","./src/components/beanavatar.tsx","./src/components/createprofilemodal.tsx","./src/components/profilecard.tsx"],"version":"5.7.3"}

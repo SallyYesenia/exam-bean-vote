@@ -5,7 +5,7 @@ import { FAIL_QUIPS, PASS_QUIPS, Profile } from './types';
 import { ProfileCard } from './components/ProfileCard';
 import { AuthModal } from './components/AuthModal';
 import { CreateProfileModal } from './components/CreateProfileModal';
-import { AdminModal } from './components/AdminModal';
+import { AdminPage } from './components/AdminPage';
 
 const STORAGE_KEY = 'exam_bean_account_code';
 
@@ -27,7 +27,7 @@ export function App() {
 
   const [authOpen, setAuthOpen] = useState(false);
   const [createOpen, setCreateOpen] = useState(false);
-  const [adminOpen, setAdminOpen] = useState(false);
+  const [adminOpen, setAdminOpen] = useState(() => window.location.hash === '#/admin');
 
   const showToast = useCallback((msg: string) => {
     setToast(msg);
@@ -166,6 +166,18 @@ export function App() {
     () => profiles.reduce((acc, p) => acc + p.pass_count + p.fail_count, 0),
     [profiles]
   );
+
+  if (adminOpen) {
+    return (
+      <AdminPage
+        onBack={() => {
+          window.location.hash = '';
+          setAdminOpen(false);
+          fetchProfiles(accountCode);
+        }}
+      />
+    );
+  }
 
   return (
     <div className="min-h-screen flex flex-col">
@@ -312,11 +324,14 @@ export function App() {
         <span>谁能考得上 · 纯属娱乐，祝所有考生顺利上岸！</span>
         <button
           type="button"
-          onClick={() => setAdminOpen(true)}
+          onClick={() => {
+            window.location.hash = '#/admin';
+            setAdminOpen(true);
+          }}
           className="inline-flex items-center gap-1 opacity-60 hover:opacity-100 cursor-pointer"
-          title="管理员发号后台"
+          title="管理员统一管理后台"
         >
-          <Settings className="w-3.5 h-3.5" /> 发号管理
+          <Settings className="w-3.5 h-3.5" /> 管理后台
         </button>
       </footer>
 
@@ -338,7 +353,6 @@ export function App() {
           showToast('建档成功！快看看大家觉得你稳不稳 🎉');
         }}
       />
-      <AdminModal open={adminOpen} onClose={() => setAdminOpen(false)} />
     </div>
   );
 }

@@ -74,7 +74,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ open, onClose, onSuccess }
               type="text"
               value={code}
               onChange={(e) => setCode(e.target.value)}
-              placeholder="例如：BEAN-1001"
+              placeholder="请输入管理员发放的通行证账号"
               className="w-full px-4 py-3 rounded-2xl bg-white border-[3px] border-[#2D1E2F] font-bold uppercase focus:outline-none focus:ring-4 focus:ring-[#00D2D3]"
               autoFocus
             />
