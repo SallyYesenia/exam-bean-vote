@@ -1,0 +1,74 @@
+@import "tailwindcss";
+
+@layer base {
+  body {
+    font-family: 'Fredoka', 'Noto Sans SC', system-ui, -apple-system, sans-serif;
+    background-color: #fff6e9;
+    background-image:
+      radial-gradient(#ffd1e3 2.5px, transparent 2.5px),
+      radial-gradient(#bff4f4 2.5px, #fff6e9 2.5px);
+    background-size: 36px 36px;
+    background-position: 0 0, 18px 18px;
+    color: #2d1e2f;
+    overflow-x: hidden;
+  }
+}
+
+.bean-card {
+  border: 3px solid #2d1e2f;
+  box-shadow: 0 7px 0 #2d1e2f;
+  transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.16s ease;
+}
+
+.bean-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 0 #2d1e2f;
+}
+
+.bean-btn {
+  border: 3px solid #2d1e2f;
+  box-shadow: 0 5px 0 #2d1e2f;
+  transition: transform 0.1s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.1s ease;
+  cursor: pointer;
+}
+
+.bean-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 7px 0 #2d1e2f;
+}
+
+.bean-btn:active:not(:disabled) {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 #2d1e2f;
+}
+
+.bean-btn-sm {
+  border: 2.5px solid #2d1e2f;
+  box-shadow: 0 3px 0 #2d1e2f;
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+  cursor: pointer;
+}
+
+.bean-btn-sm:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #2d1e2f;
+}
+
+@keyframes bean-bob {
+  0%, 100% { transform: translateY(0px) rotate(-2deg); }
+  50% { transform: translateY(-6px) rotate(2deg); }
+}
+
+.animate-bean-bob {
+  animation: bean-bob 2.4s ease-in-out infinite;
+}
+
+@keyframes pop-in {
+  0% { transform: scale(0.85); opacity: 0; }
+  70% { transform: scale(1.04); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.animate-pop-in {
+  animation: pop-in 0.25s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
