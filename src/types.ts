@@ -15,20 +15,36 @@ export interface Profile {
 
 export const BEAN_COLORS = [
   { name: '泡泡糖粉', hex: '#FF4D8D' },
-  { name: '薄荷汽水', hex: '#00D2D3' },
-  { name: '柠檬闪电', hex: '#FFD32A' },
-  { name: '香芋葡萄', hex: '#A55EEA' },
+  { name: '草莓奶昔', hex: '#FF7EB6' },
+  { name: '西瓜红', hex: '#FF4757' },
   { name: '蜜桃橘子', hex: '#FF7F50' },
+  { name: '芒果布丁', hex: '#FFA502' },
+  { name: '柠檬闪电', hex: '#FFD32A' },
+  { name: '青柠汽水', hex: '#A3CB38' },
   { name: '抹茶奶绿', hex: '#2ED573' },
+  { name: '薄荷汽水', hex: '#00D2D3' },
+  { name: '海盐苏打', hex: '#1E90FF' },
+  { name: '蓝莓果酱', hex: '#5352ED' },
+  { name: '香芋葡萄', hex: '#A55EEA' },
+  { name: '樱花淡紫', hex: '#D980FA' },
+  { name: '焦糖奶茶', hex: '#E1B12C' },
+  { name: '椰奶白', hex: '#F5F6FA' },
+  { name: '酷盖黑', hex: '#57606F' },
 ];
 
 export const BEAN_FACES = [
   { id: 'confident', label: '墨镜稳赢' },
+  { id: 'sparkle', label: '欧皇附体' },
   { id: 'dizzy', label: '学到晕厥' },
   { id: 'panic', label: '慌得一批' },
   { id: 'sleepy', label: '梦里背书' },
-  { id: 'sparkle', label: '欧皇附体' },
   { id: 'clown', label: '小丑竟是我' },
+  { id: 'cry', label: '爆哭求过' },
+  { id: 'fire', label: '燃起来了' },
+  { id: 'nerd', label: '卷王眼镜' },
+  { id: 'smug', label: '歪嘴战神' },
+  { id: 'dead', label: '灵魂出窍' },
+  { id: 'love', label: '考神保佑' },
 ];
 
 export const EXAM_TYPES = [
@@ -39,7 +55,7 @@ export const EXAM_TYPES = [
   '雅思/托福',
   '教资/驾照',
   '期末不挂科',
-  '其他神秘考试',
+  '软考/一建',
 ];
 
 export const PERSONA_TAGS = [

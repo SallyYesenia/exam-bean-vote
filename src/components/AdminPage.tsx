@@ -12,7 +12,7 @@ import {
   Users,
   X,
 } from 'lucide-react';
-import { BEAN_COLORS, BEAN_FACES, EXAM_TYPES, PERSONA_TAGS } from '../types';
+import { BEAN_COLORS, BEAN_FACES } from '../types';
 import { BeanAvatar } from './BeanAvatar';
 
 interface AccountRow {
@@ -542,7 +542,15 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onBack }) => {
             <form onSubmit={saveProfileEdit} className="space-y-3.5">
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-black mb-1">糖豆颜色</label>
+                  <div className="flex items-center justify-between mb-1">
+                    <label className="text-xs font-black">糖豆颜色</label>
+                    <input
+                      type="color"
+                      value={editing.bean_color}
+                      onChange={(e) => setEditing({ ...editing, bean_color: e.target.value })}
+                      className="w-6 h-6 rounded border border-[#2D1E2F] cursor-pointer p-0"
+                    />
+                  </div>
                   <div className="flex flex-wrap gap-1.5">
                     {BEAN_COLORS.map((c) => (
                       <button
@@ -550,7 +558,9 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onBack }) => {
                         type="button"
                         onClick={() => setEditing({ ...editing, bean_color: c.hex })}
                         className={`w-6 h-6 rounded-full border-2 border-[#2D1E2F] cursor-pointer ${
-                          editing.bean_color === c.hex ? 'ring-2 ring-[#2D1E2F] scale-115' : ''
+                          editing.bean_color.toLowerCase() === c.hex.toLowerCase()
+                            ? 'ring-2 ring-[#2D1E2F] scale-115'
+                            : ''
                         }`}
                         style={{ backgroundColor: c.hex }}
                       />
@@ -586,32 +596,24 @@ export const AdminPage: React.FC<AdminPageProps> = ({ onBack }) => {
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-black mb-1">目标考试</label>
-                  <select
+                  <label className="block text-xs font-black mb-1">目标考试（自定义）</label>
+                  <input
+                    type="text"
+                    maxLength={20}
                     value={editing.exam_type}
                     onChange={(e) => setEditing({ ...editing, exam_type: e.target.value })}
                     className="w-full px-3 py-2 rounded-xl border-2 border-[#2D1E2F] bg-white text-xs font-bold"
-                  >
-                    {EXAM_TYPES.map((t) => (
-                      <option key={t} value={t}>
-                        {t}
-                      </option>
-                    ))}
-                  </select>
+                  />
                 </div>
                 <div>
-                  <label className="block text-xs font-black mb-1">备考人设</label>
-                  <select
+                  <label className="block text-xs font-black mb-1">备考人设（自定义）</label>
+                  <input
+                    type="text"
+                    maxLength={24}
                     value={editing.persona_tag}
                     onChange={(e) => setEditing({ ...editing, persona_tag: e.target.value })}
                     className="w-full px-3 py-2 rounded-xl border-2 border-[#2D1E2F] bg-white text-xs font-bold"
-                  >
-                    {PERSONA_TAGS.map((t) => (
-                      <option key={t} value={t}>
-                        {t}
-                      </option>
-                    ))}
-                  </select>
+                  />
                 </div>
               </div>
 
